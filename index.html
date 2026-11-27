@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wings"><meta name="theme-color" content="#F4F4F6"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>Find Your Wings</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wings"><meta name="theme-color" content="#F4F4F6"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><title>Find Your Wings</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>document.documentElement.setAttribute("data-theme","light")</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -485,7 +485,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 </style>
 
 <div class="wrap">
-  <div class="phone" id="phone">
+  <div class="phone" id="phone" data-app-theme="light">
     <div class="blobs"><i></i><i></i><i></i></div>
     <div class="status"><span>9:41</span><span>5G ▮</span></div>
     <div class="island"></div>
@@ -596,7 +596,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
       </div></div>
       <div class="grp"><small>App theme</small><div class="glass" style="padding:12px 14px">
         <div style="font-size:13px;color:var(--sub);font-weight:600">Appearance</div>
-        <div class="themeseg" id="themeseg"><button class="on" data-t="system">System</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
+        <div class="themeseg" id="themeseg"><button data-t="system">System</button><button class="on" data-t="light">Light</button><button data-t="dark">Dark</button></div>
         <div style="font-size:13px;color:var(--sub);font-weight:600;margin-top:6px">Accent colour</div>
         <div class="accents" id="accents">
           <button class="on" data-c="#DB0A40"><i style="background:#DB0A40"></i>Red Bull Red</button>
@@ -920,7 +920,8 @@ body.addEventListener("scroll",()=>{ if(!sheet.classList.contains("full") && bod
 // Profile
 $$(".sw").forEach(s=>s.onclick=()=>s.setAttribute("aria-checked",s.getAttribute("aria-checked")!=="true"));
 $("#svcRow").onclick=()=>{service=service==="Spotify"?"Apple Music":"Spotify";$("#svcName").textContent=service};
-$$("#themeseg button").forEach(b=>b.onclick=()=>{$$("#themeseg button").forEach(x=>x.classList.toggle("on",x===b)); if(b.dataset.t==="system")phone.removeAttribute("data-app-theme"); else phone.setAttribute("data-app-theme",b.dataset.t)});
+$$("#themeseg button").forEach(b=>b.onclick=()=>{$$("#themeseg button").forEach(x=>x.classList.toggle("on",x===b)); if(b.dataset.t==="system")phone.removeAttribute("data-app-theme"); else phone.setAttribute("data-app-theme",b.dataset.t); try{localStorage.setItem("wingsTheme",b.dataset.t)}catch(e){} });
+(()=>{let t=null;try{t=localStorage.getItem("wingsTheme")}catch(e){} if(t&&t!=="light"){const b=document.querySelector(`#themeseg button[data-t="${t}"]`);if(b)b.click();}})();
 $$("#accents button").forEach(b=>b.onclick=()=>{$$("#accents button").forEach(x=>x.classList.toggle("on",x===b)); phone.style.setProperty("--accent",b.dataset.c)});
 
 // ---------- Pages (pushed like an iOS NavigationStack) ----------
@@ -1574,8 +1575,8 @@ async function startCam(){if(camStream||camFailed)return;
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
     if(!$("#scan").classList.contains("on")){stopCam();return}
     camvid.srcObject=camStream;await camvid.play().catch(()=>{});$("#scan").classList.add("live");$("#scanmsg").textContent=T("Point the camera at the QR on your can");
-    const tick=()=>{if(!camStream)return;if(camvid.readyState>=2&&window.jsQR){const w=480,h=Math.round(w*camvid.videoHeight/camvid.videoWidth)||480;camCv.width=w;camCv.height=h;
-        const x=camCv.getContext("2d",{willReadFrequently:true});x.drawImage(camvid,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"dontInvert"});
+    const tick=()=>{if(!camStream)return;if(camvid.readyState>=2&&window.jsQR){const vw=camvid.videoWidth,vh=camvid.videoHeight,sq=Math.round(Math.min(vw,vh)*0.55),w=360,h=360;camCv.width=w;camCv.height=h;
+        const x=camCv.getContext("2d",{willReadFrequently:true});x.drawImage(camvid,(vw-sq)/2,(vh-sq)/2,sq,sq,0,0,w,h);const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"dontInvert"});
         if(r&&r.data){if(match(r.data)){stopCam();handle(r.data);return}$("#scanmsg").textContent=T("Not a Red Bull Wings code. Try one of the test QR codes.")}}
       camLoop=requestAnimationFrame(tick)};tick();
   }catch(e){camStream=null;camFail()}}
