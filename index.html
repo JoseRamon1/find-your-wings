@@ -619,7 +619,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
         <button class="li" data-page="help"><i class="ri" style="background:#2F8FD8" data-ic="help"></i><span>Help center</span><em><b data-ic="chev"></b></em></button>
         <button class="li" data-page="language"><i class="ri" style="background:#2F8FD8" data-ic="globe"></i><span>Language</span><em><span id="langName" style="font-weight:400;font-size:14px">English</span><b data-ic="chev"></b></em></button>
         <button class="li" data-page="credits"><i class="ri" style="background:#2F8FD8" data-ic="photo"></i><span>Photo credits</span><em><b data-ic="chev"></b></em></button>
-        <button class="li" data-page="about"><i class="ri" style="background:#2F8FD8" data-ic="info"></i><span>About this app</span><em>v2.1<b data-ic="chev"></b></em></button>
+        <button class="li" data-page="about"><i class="ri" style="background:#2F8FD8" data-ic="info"></i><span>About this app</span><em>v2.2<b data-ic="chev"></b></em></button>
       </div></div>
       <button class="signout glass press" data-ic-before="logout" id="signoutBtn">Sign out</button>
       <div class="foot">Student concept prototype · Not affiliated with or endorsed by Red Bull GmbH</div>
@@ -653,7 +653,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
   <aside class="notes">
     <img class="icon" src="img/AppIcon-rounded-preview.webp" alt="App icon">
     <h1>Red Bull Wings</h1>
-    <p>Version 2.1 of the iOS app, playable in the browser. The first visit opens the welcome screen and tutorial, like on the phone. Your name, picture, scans, streak and event sign-ups stay saved in this browser.</p>
+    <p>Version 2.2 of the iOS app, playable in the browser. The first visit opens the welcome screen and tutorial, like on the phone. Your name, picture, scans, streak and event sign-ups stay saved in this browser.</p>
     <p>Scan uses your camera when the browser allows it. You can also upload a photo of one of these test codes, or pick a can.</p>
     <div class="qrs">
       <figure><img src="img/qr-pink.png" alt="Pink Edition test QR">Pink · Study</figure>
@@ -1061,7 +1061,7 @@ const PAGES={
  help:["Help center",b=>[["The scanner doesn't read my can","Hold the phone 15–20 cm from the QR, inside the square, with good light. You can also tap “Scan a photo of a QR”."],["Where is my coupon?","Profile › My coupons. It appears after your first Pink or Lilac scan."],["Can I change Spotify to Apple Music?","Yes. Profile › Music service, or the switch above the playlists."],["How do I change the look?","Profile › App theme. Pick System, Light or Dark and an accent colour."],["What is a Wings Station?","A pop-up spot near campus to try the editions cold. See Home › Wings Stations › Map."]].forEach(([q,a])=>b.append(H("details",{className:"faq glass"},[H("summary",{textContent:q}),H("p",{textContent:a})])))],
  language:["Language",b=>{const g=H("div",{className:"glass",style:"border-radius:22px;padding:0 16px"});["English","Español"].forEach(o=>{const r=H("button",{className:"opt",textContent:o});if(o===lang)r.insertAdjacentHTML("beforeend",svg("check"));r.onclick=()=>{setLang(o);renderPage()};g.append(r)});b.append(g,H("small",{textContent:T("Changes the app's buttons, labels and can summaries. Live news also switches language."),style:"color:var(--sub)"}));}],
  credits:["Photo credits",b=>CREDITS.forEach(c=>b.append(H("div",{className:"glass",textContent:c,style:"border-radius:18px;padding:14px;font-size:14px"})))],
- about:["About this app",b=>{b.append(H("div",{className:"glass",style:"border-radius:28px;padding:24px;text-align:center"},[H("img",{src:"img/AppIcon-rounded-preview.webp",alt:"App icon",style:"width:92px;height:92px;filter:drop-shadow(0 6px 12px var(--shadow))"}),H("div",{className:"disp",textContent:"Find your wings",style:"font-size:26px;margin-top:10px"}),H("small",{textContent:"Version 2.1 · student prototype",style:"color:var(--sub)"})]),
+ about:["About this app",b=>{b.append(H("div",{className:"glass",style:"border-radius:28px;padding:24px;text-align:center"},[H("img",{src:"img/AppIcon-rounded-preview.webp",alt:"App icon",style:"width:92px;height:92px;filter:drop-shadow(0 6px 12px var(--shadow))"}),H("div",{className:"disp",textContent:"Find your wings",style:"font-size:26px;margin-top:10px"}),H("small",{textContent:"Version 2.2 · student prototype",style:"color:var(--sub)"})]),
    card("The idea","**Scan a can**, see **what moment** it is made for, and get a **soundtrack** and **something to do** nearby.","sparkle","#F2A900"),card("Made by","Team 1, Red Bull México Challenge, Tec de Monterrey.","users","#0B1B4D"),card("Built with","SwiftUI, AVFoundation for the scanner, MapKit for stations.","monitor","#8A4FD8"));}]
 };
 Object.entries(DOCS).forEach(([k,[t,secs]])=>PAGES[k]=[t,b=>{b.append(H("small",{textContent:"Sample text for the student prototype. Not a legal document.",style:"color:var(--sub)"}));secs.forEach(([h,x])=>b.append(H("div",{className:"glass",style:"border-radius:22px;padding:16px"},[H("b",{textContent:h,style:"display:block;margin-bottom:6px"}),H("p",{textContent:x,style:"margin:0;color:var(--sub);font-size:14px;line-height:1.45"})])))}]);
@@ -1329,7 +1329,7 @@ PAGES.pass=["Wings Pass",b=>{
   old(b);};})();
 
 // Spanish / English: swap visible text using the app's dictionary.
-const ES={"OXXO · 7-ELEVEN": "OXXO · 7-ELEVEN", "Study": "Estudio", "Free": "Gratis", "scan": "escaneo", "Save image": "Guardar imagen", "Map": "Mapa", "News": "Noticias", "Home": "Inicio", "Scan": "Escanear", "Profile": "Perfil", "NEWS": "NOTICIAS", "PROFILE": "PERFIL", "MAP": "MAPA", "NEAR YOU": "CERCA DE TI", "SCAN YOUR CAN": "ESCANEA TU LATA", "LIVE": "EN VIVO", "Flavors & Drops": "Sabores y lanzamientos", "Sports & Events": "Deportes y eventos", "Buy a can": "Compra una lata", "Events near you": "Eventos cerca", "Pick your moment": "Elige tu momento", "Focus for exams": "Enfoque para exámenes", "Fuel for runs": "Energía para correr", "Editions": "Ediciones", "All editions": "Todas las ediciones", "Red Bull World": "Mundo Red Bull", "See all": "Ver todo", "Scan your can": "Escanea tu lata", "NEW · SUGARFREE EDITIONS": "NUEVO · EDICIONES SIN AZÚCAR", "ONE CAN\nPER MOMENT": "UNA LATA\nPOR MOMENTO", "Pink for studying. Lilac for moving. Scan the can to unlock your soundtrack.": "Pink para estudiar. Lilac para moverte. Escanea la lata para desbloquear tu música.", "Tap a can": "Toca una lata", "Latest drops": "Lo más nuevo", "Keep reading": "Sigue leyendo", "More photos": "Más fotos", "Read the full story": "Leer la nota completa", "Search": "Buscar", "Stories": "Historias", "Sample stories. Add a news key in Secrets.plist for live stories.": "Historias de ejemplo. Agrega una clave de noticias en Secrets.plist para ver noticias en vivo.", "Live stories via GNews, plus the team's posts. Pull down to refresh.": "Noticias en vivo de GNews y publicaciones del equipo. Desliza hacia abajo para actualizar.", "Loading stories": "Cargando historias", "YOU SCANNED": "ESCANEASTE", "EDITION": "EDICIÓN", "Pick your soundtrack": "Elige tu música", "Music service": "Servicio de música", "Scan another can": "Escanear otra lata", "First-can coupon unlocked": "Cupón de primera lata desbloqueado", "Tap to show it at the register · valid 7 days · 18+ only": "Tócalo para mostrarlo en caja · válido 7 días · solo 18+", "Scan this can to unlock more": "Escanea esta lata para desbloquear más", "Taste": "Sabor", "Best moment": "Mejor momento", "Find it": "Encuéntrala", "Inside the can": "Dentro de la lata", "Drink smart": "Toma con cabeza", "Close": "Cerrar", "See the can": "Ver la lata", "Study Mode": "Modo Estudio", "Move Mode": "Modo Movimiento", "Game Mode": "Modo Juego", "Work Mode": "Modo Trabajo", "Morning Mode": "Modo Mañana", "Social Mode": "Modo Social", "Adventure Mode": "Modo Aventura", "Night Mode": "Modo Noche", "Chill Mode": "Modo Chill", "Focus fuel for exam weeks": "Energía para semanas de exámenes", "Fuel for gym days and city runs": "Energía para el gym y correr en la ciudad", "The classic, for big moments": "La clásica, para los grandes momentos", "Wings without the sugar": "Alas sin azúcar", "For early starts": "Para empezar temprano", "For weekends with friends": "Para fines de semana con amigos", "For outdoor plans and trips": "Para planes al aire libre y viajes", "For late nights and long drives": "Para noches largas y viajes en carretera", "For easy days and good company": "Para días tranquilos y buena compañía", "Made for long study sessions, 7 a.m. classes and finals week. Wild berries first, 0 g sugar second.": "Hecha para sesiones largas de estudio, clases de 7 a.m. y semana de finales. Frutos rojos primero, 0 g de azúcar después.", "Made for training, weekend runs and sport. Fresh grapefruit and blossom with 0 g sugar.": "Hecha para entrenar, correr el fin de semana y hacer deporte. Toronja y flor frescas con 0 g de azúcar.", "For race days, road trips and the moments that need full wings.": "Para días de carrera, viajes en carretera y los momentos que necesitan alas completas.", "For long workdays and coding sprints when you want the classic taste with zero sugar.": "Para jornadas largas y sprints de código cuando quieres el sabor clásico sin azúcar.", "For 7 a.m. classes, morning workouts and the commute. Light taste, no sugar.": "Para clases de 7 a.m., entrenamientos en la mañana y el trayecto. Sabor ligero, sin azúcar.", "For parties, festivals and summer plans with your crew.": "Para fiestas, festivales y planes de verano con tu grupo.", "For hikes, surf days, bike rides and anything outside.": "Para caminatas, días de surf, paseos en bici y todo lo que sea al aire libre.", "For night shifts, gaming sessions and drives after dark.": "Para turnos nocturnos, sesiones de videojuegos y manejar de noche.", "For cold nights, holidays and slow Sundays with friends.": "Para noches frías, vacaciones y domingos tranquilos con amigos.", "New sticker!": "¡Nueva estampa!", "is now in your Wings Pass.": "ya está en tu Wings Pass.", "Free can progress": "Progreso a lata gratis", "day": "día", "days": "días", "**Free can unlocked!** Find it in Profile › My coupons.": "**¡Lata gratis desbloqueada!** Búscala en Perfil › Mis cupones.", "1 more scan for a free can.": "1 escaneo más para una lata gratis.", "%d more scans for a free can.": "%d escaneos más para una lata gratis.", "YOUR COLLECTION": "TU COLECCIÓN", "stickers": "estampas", "scans": "escaneos", "day streak": "días seguidos", "free cans": "latas gratis", "How it works": "Cómo funciona", "Every **scan** adds the can to your pass. Collect all **11 stickers**, keep a **daily streak**, and every **5 scans** earn a **free can**.": "Cada **escaneo** agrega la lata a tu pase. Junta las **11 estampas**, mantén una **racha diaria** y cada **5 escaneos** ganas una **lata gratis**.", "FREE CAN": "LATA GRATIS", "Any edition, on us. Thanks for 5 scans.": "Cualquier edición, invitamos nosotros. Gracias por 5 escaneos.", "Used": "Usado", "Mark as used": "Marcar como usado", "Collect every edition": "Colecciona todas las ediciones", "Day streak": "Racha", "Stickers": "Estampas", "Cans scanned": "Latas escaneadas", "Last mode": "Último modo", "Share to your story": "Compartir en tu historia", "I'M IN": "ESTOY EN", "NOW PLAYING": "SONANDO", "Student concept · Team 1, Tec de Monterrey": "Concepto estudiantil · Equipo 1, Tec de Monterrey", "You're offline. Showing saved content.": "Sin conexión. Mostrando contenido guardado.", "No connection": "Sin conexión", "Check your Wi-Fi or mobile data and try again.": "Revisa tu Wi-Fi o datos móviles e inténtalo de nuevo.", "Try again": "Reintentar", "Stores need a connection to load.": "Las tiendas necesitan conexión para cargar.", "Playlists open in your music app when you're back online.": "Las playlists se abren en tu app de música cuando vuelvas a tener conexión.", "Account": "Cuenta", "Edit profile": "Editar perfil", "Age verification": "Verificación de edad", "My coupons": "Mis cupones", "App theme": "Tema de la app", "Accent colour": "Color de acento", "Appearance": "Apariencia", "Notifications": "Notificaciones", "Language": "Idioma", "Help center": "Centro de ayuda", "Privacy policy": "Aviso de privacidad", "Terms of use": "Términos de uso", "About this app": "Acerca de la app", "Photo credits": "Créditos de fotos", "Sign out": "Cerrar sesión", "Sign out of Find Your Wings?": "¿Cerrar sesión en Find Your Wings?", "Settings": "Ajustes", "Done": "Listo", "Your scans and coupon on this phone will be cleared.": "Se borrarán tus escaneos y cupones en este teléfono.", "Clear scan history": "Borrar historial de escaneos", "Scan history cleared": "Historial borrado", "No coupons yet": "Aún no tienes cupones", "Scan your first Pink or Lilac can to unlock a 2x1.": "Escanea tu primera lata Pink o Lilac para desbloquear un 2x1.", "None yet": "Ninguno aún", "active": "activos", "Support": "Soporte", "More": "Más", "Second can free on any edition": "Segunda lata gratis en cualquier edición", "Show at the register · valid 7 days · 18+ only": "Muéstralo en caja · válido 7 días · solo 18+", "Wings Member · 18+": "Miembro Wings · 18+", "Changes the app's buttons, labels and can summaries. Live news also switches language.": "Cambia los botones, textos y resúmenes de las latas. Las noticias en vivo también cambian de idioma.", "Align the QR on your can inside the square": "Alinea el QR de tu lata dentro del cuadro", "No can? Try a demo scan": "¿Sin lata? Prueba un escaneo demo", "Which can?": "¿Qué lata?", "Camera access is off": "El acceso a la cámara está desactivado", "Turn it on in Settings to scan cans.": "Actívalo en Ajustes para escanear latas.", "Open Settings": "Abrir Ajustes", "Not a Red Bull Wings code": "No es un código Red Bull Wings", "Try the QR printed on a Red Bull Wings can.": "Prueba el QR impreso en una lata Red Bull Wings.", "Directions": "Cómo llegar", "Where": "Dónde", "What to expect": "Qué esperar", "Tickets and details": "Boletos y detalles", "Location off · showing campus": "Ubicación apagada · mostrando campus", "CONVENIENCE STORE": "TIENDA DE CONVENIENCIA", "Student concept prototype · Team 1, Tec de Monterrey · Not affiliated with or endorsed by Red Bull GmbH": "Prototipo de concepto estudiantil · Equipo 1, Tec de Monterrey · Sin afiliación ni respaldo de Red Bull GmbH", "Sugar today": "Azúcar hoy", "Version 2.1 · student prototype": "Versión 2.1 · prototipo estudiantil", "More cans…": "Más latas…", "Back": "Atrás", "Open a story": "Abrir historia", "Your story card": "Tu historia", "Save image": "Guardar imagen", "Share": "Compartir", "Hold the image to save it, or use Share to post it to your Instagram story.": "Mantén presionada la imagen para guardarla, o usa Compartir para subirla a tu historia de Instagram.", "Preview: the real app uses the live camera": "Vista previa: la app real usa la cámara en vivo", "18+ verified": "18+ verificado", "Light": "Claro", "Dark": "Oscuro", "System": "Sistema", "New editions": "Nuevas ediciones", "Study reminders": "Recordatorios de estudio", "Help & legal": "Ayuda y legal", "Stores": "Tiendas", "Events": "Eventos", "Tap a can to see what it is made for": "Toca una lata para ver para qué está hecha"}; const EN=Object.fromEntries(Object.entries(ES).map(([k,v])=>[v,k]));
+const ES={"OXXO · 7-ELEVEN": "OXXO · 7-ELEVEN", "Study": "Estudio", "Free": "Gratis", "scan": "escaneo", "Save image": "Guardar imagen", "Map": "Mapa", "News": "Noticias", "Home": "Inicio", "Scan": "Escanear", "Profile": "Perfil", "NEWS": "NOTICIAS", "PROFILE": "PERFIL", "MAP": "MAPA", "NEAR YOU": "CERCA DE TI", "SCAN YOUR CAN": "ESCANEA TU LATA", "LIVE": "EN VIVO", "Flavors & Drops": "Sabores y lanzamientos", "Sports & Events": "Deportes y eventos", "Buy a can": "Compra una lata", "Events near you": "Eventos cerca", "Pick your moment": "Elige tu momento", "Focus for exams": "Enfoque para exámenes", "Fuel for runs": "Energía para correr", "Editions": "Ediciones", "All editions": "Todas las ediciones", "Red Bull World": "Mundo Red Bull", "See all": "Ver todo", "Scan your can": "Escanea tu lata", "NEW · SUGARFREE EDITIONS": "NUEVO · EDICIONES SIN AZÚCAR", "ONE CAN\nPER MOMENT": "UNA LATA\nPOR MOMENTO", "Pink for studying. Lilac for moving. Scan the can to unlock your soundtrack.": "Pink para estudiar. Lilac para moverte. Escanea la lata para desbloquear tu música.", "Tap a can": "Toca una lata", "Latest drops": "Lo más nuevo", "Keep reading": "Sigue leyendo", "More photos": "Más fotos", "Read the full story": "Leer la nota completa", "Search": "Buscar", "Stories": "Historias", "Sample stories. Add a news key in Secrets.plist for live stories.": "Historias de ejemplo. Agrega una clave de noticias en Secrets.plist para ver noticias en vivo.", "Live stories via GNews, plus the team's posts. Pull down to refresh.": "Noticias en vivo de GNews y publicaciones del equipo. Desliza hacia abajo para actualizar.", "Loading stories": "Cargando historias", "YOU SCANNED": "ESCANEASTE", "EDITION": "EDICIÓN", "Pick your soundtrack": "Elige tu música", "Music service": "Servicio de música", "Scan another can": "Escanear otra lata", "First-can coupon unlocked": "Cupón de primera lata desbloqueado", "Tap to show it at the register · valid 7 days · 18+ only": "Tócalo para mostrarlo en caja · válido 7 días · solo 18+", "Scan this can to unlock more": "Escanea esta lata para desbloquear más", "Taste": "Sabor", "Best moment": "Mejor momento", "Find it": "Encuéntrala", "Inside the can": "Dentro de la lata", "Drink smart": "Toma con cabeza", "Close": "Cerrar", "See the can": "Ver la lata", "Study Mode": "Modo Estudio", "Move Mode": "Modo Movimiento", "Game Mode": "Modo Juego", "Work Mode": "Modo Trabajo", "Morning Mode": "Modo Mañana", "Social Mode": "Modo Social", "Adventure Mode": "Modo Aventura", "Night Mode": "Modo Noche", "Chill Mode": "Modo Chill", "Focus fuel for exam weeks": "Energía para semanas de exámenes", "Fuel for gym days and city runs": "Energía para el gym y correr en la ciudad", "The classic, for big moments": "La clásica, para los grandes momentos", "Wings without the sugar": "Alas sin azúcar", "For early starts": "Para empezar temprano", "For weekends with friends": "Para fines de semana con amigos", "For outdoor plans and trips": "Para planes al aire libre y viajes", "For late nights and long drives": "Para noches largas y viajes en carretera", "For easy days and good company": "Para días tranquilos y buena compañía", "Made for long study sessions, 7 a.m. classes and finals week. Wild berries first, 0 g sugar second.": "Hecha para sesiones largas de estudio, clases de 7 a.m. y semana de finales. Frutos rojos primero, 0 g de azúcar después.", "Made for training, weekend runs and sport. Fresh grapefruit and blossom with 0 g sugar.": "Hecha para entrenar, correr el fin de semana y hacer deporte. Toronja y flor frescas con 0 g de azúcar.", "For race days, road trips and the moments that need full wings.": "Para días de carrera, viajes en carretera y los momentos que necesitan alas completas.", "For long workdays and coding sprints when you want the classic taste with zero sugar.": "Para jornadas largas y sprints de código cuando quieres el sabor clásico sin azúcar.", "For 7 a.m. classes, morning workouts and the commute. Light taste, no sugar.": "Para clases de 7 a.m., entrenamientos en la mañana y el trayecto. Sabor ligero, sin azúcar.", "For parties, festivals and summer plans with your crew.": "Para fiestas, festivales y planes de verano con tu grupo.", "For hikes, surf days, bike rides and anything outside.": "Para caminatas, días de surf, paseos en bici y todo lo que sea al aire libre.", "For night shifts, gaming sessions and drives after dark.": "Para turnos nocturnos, sesiones de videojuegos y manejar de noche.", "For cold nights, holidays and slow Sundays with friends.": "Para noches frías, vacaciones y domingos tranquilos con amigos.", "New sticker!": "¡Nueva estampa!", "is now in your Wings Pass.": "ya está en tu Wings Pass.", "Free can progress": "Progreso a lata gratis", "day": "día", "days": "días", "**Free can unlocked!** Find it in Profile › My coupons.": "**¡Lata gratis desbloqueada!** Búscala en Perfil › Mis cupones.", "1 more scan for a free can.": "1 escaneo más para una lata gratis.", "%d more scans for a free can.": "%d escaneos más para una lata gratis.", "YOUR COLLECTION": "TU COLECCIÓN", "stickers": "estampas", "scans": "escaneos", "day streak": "días seguidos", "free cans": "latas gratis", "How it works": "Cómo funciona", "Every **scan** adds the can to your pass. Collect all **11 stickers**, keep a **daily streak**, and every **5 scans** earn a **free can**.": "Cada **escaneo** agrega la lata a tu pase. Junta las **11 estampas**, mantén una **racha diaria** y cada **5 escaneos** ganas una **lata gratis**.", "FREE CAN": "LATA GRATIS", "Any edition, on us. Thanks for 5 scans.": "Cualquier edición, invitamos nosotros. Gracias por 5 escaneos.", "Used": "Usado", "Mark as used": "Marcar como usado", "Collect every edition": "Colecciona todas las ediciones", "Day streak": "Racha", "Stickers": "Estampas", "Cans scanned": "Latas escaneadas", "Last mode": "Último modo", "Share to your story": "Compartir en tu historia", "I'M IN": "ESTOY EN", "NOW PLAYING": "SONANDO", "Student concept · Team 1, Tec de Monterrey": "Concepto estudiantil · Equipo 1, Tec de Monterrey", "You're offline. Showing saved content.": "Sin conexión. Mostrando contenido guardado.", "No connection": "Sin conexión", "Check your Wi-Fi or mobile data and try again.": "Revisa tu Wi-Fi o datos móviles e inténtalo de nuevo.", "Try again": "Reintentar", "Stores need a connection to load.": "Las tiendas necesitan conexión para cargar.", "Playlists open in your music app when you're back online.": "Las playlists se abren en tu app de música cuando vuelvas a tener conexión.", "Account": "Cuenta", "Edit profile": "Editar perfil", "Age verification": "Verificación de edad", "My coupons": "Mis cupones", "App theme": "Tema de la app", "Accent colour": "Color de acento", "Appearance": "Apariencia", "Notifications": "Notificaciones", "Language": "Idioma", "Help center": "Centro de ayuda", "Privacy policy": "Aviso de privacidad", "Terms of use": "Términos de uso", "About this app": "Acerca de la app", "Photo credits": "Créditos de fotos", "Sign out": "Cerrar sesión", "Sign out of Find Your Wings?": "¿Cerrar sesión en Find Your Wings?", "Settings": "Ajustes", "Done": "Listo", "Your scans and coupon on this phone will be cleared.": "Se borrarán tus escaneos y cupones en este teléfono.", "Clear scan history": "Borrar historial de escaneos", "Scan history cleared": "Historial borrado", "No coupons yet": "Aún no tienes cupones", "Scan your first Pink or Lilac can to unlock a 2x1.": "Escanea tu primera lata Pink o Lilac para desbloquear un 2x1.", "None yet": "Ninguno aún", "active": "activos", "Support": "Soporte", "More": "Más", "Second can free on any edition": "Segunda lata gratis en cualquier edición", "Show at the register · valid 7 days · 18+ only": "Muéstralo en caja · válido 7 días · solo 18+", "Wings Member · 18+": "Miembro Wings · 18+", "Changes the app's buttons, labels and can summaries. Live news also switches language.": "Cambia los botones, textos y resúmenes de las latas. Las noticias en vivo también cambian de idioma.", "Align the QR on your can inside the square": "Alinea el QR de tu lata dentro del cuadro", "No can? Try a demo scan": "¿Sin lata? Prueba un escaneo demo", "Which can?": "¿Qué lata?", "Camera access is off": "El acceso a la cámara está desactivado", "Turn it on in Settings to scan cans.": "Actívalo en Ajustes para escanear latas.", "Open Settings": "Abrir Ajustes", "Not a Red Bull Wings code": "No es un código Red Bull Wings", "Try the QR printed on a Red Bull Wings can.": "Prueba el QR impreso en una lata Red Bull Wings.", "Directions": "Cómo llegar", "Where": "Dónde", "What to expect": "Qué esperar", "Tickets and details": "Boletos y detalles", "Location off · showing campus": "Ubicación apagada · mostrando campus", "CONVENIENCE STORE": "TIENDA DE CONVENIENCIA", "Student concept prototype · Team 1, Tec de Monterrey · Not affiliated with or endorsed by Red Bull GmbH": "Prototipo de concepto estudiantil · Equipo 1, Tec de Monterrey · Sin afiliación ni respaldo de Red Bull GmbH", "Sugar today": "Azúcar hoy", "Version 2.2 · student prototype": "Versión 2.2 · prototipo estudiantil", "More cans…": "Más latas…", "Back": "Atrás", "Open a story": "Abrir historia", "Your story card": "Tu historia", "Save image": "Guardar imagen", "Share": "Compartir", "Hold the image to save it, or use Share to post it to your Instagram story.": "Mantén presionada la imagen para guardarla, o usa Compartir para subirla a tu historia de Instagram.", "Preview: the real app uses the live camera": "Vista previa: la app real usa la cámara en vivo", "18+ verified": "18+ verificado", "Light": "Claro", "Dark": "Oscuro", "System": "Sistema", "New editions": "Nuevas ediciones", "Study reminders": "Recordatorios de estudio", "Help & legal": "Ayuda y legal", "Stores": "Tiendas", "Events": "Eventos", "Tap a can to see what it is made for": "Toca una lata para ver para qué está hecha"}; const EN=Object.fromEntries(Object.entries(ES).map(([k,v])=>[v,k]));
 function T(en){return lang==="Español"?(ES[en]||en):en}
 function translateTree(root){const dict=lang==="Español"?ES:EN;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
   while((n=w.nextNode())){const t=n.nodeValue.trim();if(!t)continue;const r=dict[t];if(r)n.nodeValue=n.nodeValue.replace(t,r);}
@@ -1696,7 +1696,7 @@ if(onb.classList.contains("on")){onb.classList.remove("on");showWelcome()}
   const tut=document.querySelector(".tut");
   const t=setInterval(()=>{if(onb.classList.contains("on")||(tut&&tut.classList.contains("on")))return;clearInterval(t);handle(can)},400);})();
 
-// ---------- v2.1: focus timer on the Pink can (Study Mode), right above the playlists ----------
+// ---------- v2.2: focus timer on the Pink can (Study Mode), right above the playlists ----------
 (()=>{
 const FT_LEVELS=[[20,"Quick Sprint","One topic, one push."],[25,"Pomodoro","The classic study block."],[30,"Flow State","Settle in and find your rhythm."],[35,"Deep Focus","Phone down, notes out."],[40,"Locked In","No tabs, no breaks."],[45,"Library Mode","A full class worth of focus."],[50,"Exam Prep","Practice problems, start to finish."],[55,"Beast Mode","Almost an hour of pure work."],[60,"Finals Marathon","The full hour. Take a break after."]];
 Object.assign(ES,{"FOCUS SPRINT":"SPRINT DE ENFOQUE","First sprint of the day":"Primer sprint del día","%d sprint today":"%d sprint hoy","%d sprints today":"%d sprints hoy",
@@ -1802,7 +1802,7 @@ function act(kind){
   if(kind==="reset"){FT.phase="idle";FT.left=0;vib(8);keepAwake(false)}
   lastFinal=0;save();render(true);
 }
-function finish(){FT.phase="done";if(FT.day!==today()){FT.day=today();FT.count=0}FT.count++;save();vib([30,60,30,60,80]);chime();keepAwake(false);
+function finish(){FT.phase="done";if(FT.day!==today()){FT.day=today();FT.count=0}FT.count++;save();try{window.dispatchEvent(new CustomEvent("focusdone",{detail:{min:Math.round(FT.total/60)}}))}catch(e){}vib([30,60,30,60,80]);chime();keepAwake(false);
   render(true);if(card){const r=el("div",{className:"ft-ripple"});card.querySelector(".ft-dial").append(r);setTimeout(()=>r.remove(),1200)}}
 setInterval(()=>{if(FT.phase!=="running")return;const left=remaining();if(left<=0){finish();return}
   const s=Math.ceil(left);if(s<=3&&s!==lastFinal){lastFinal=s;vib(10)}},200);
@@ -1871,7 +1871,242 @@ openSheet=function(id,scanned){_openSheet21(id,scanned);
   card=build();prevTime="";prevLevel="";prevPhase="";
   sec.before(card);render(true);
 };
+// v2.2: side quests show the same timer inside a quest page.
+window.mountFocusCard=parent=>{card=build();prevTime="";prevLevel="";prevPhase="";parent.append(card);render(true);};
 })();
+
+
+// ---------- v2.2: Side quests (posters with QR), crews, XP leaderboard, smoother motion ----------
+(()=>{
+const QT={study:{t:"Study",c:"#E5348C",c2:"#FF7AB8",ic:"book"},move:{t:"Move",c:"#8A4FD8",c2:"#B58CF0",ic:"bolt"}};
+const QUESTS=[
+ {id:"library-lockin",th:"study",t:"Library Lock-In",p:"Library, 2nd floor",xp:200,s:"Find a seat in the **library** and lock in for a full **Library Mode** sprint. Phone face down.",st:[["Find a seat in the library"],["Finish a 45-min focus sprint",45],["Write down 3 things you learned"]]},
+ {id:"crew-cram",th:"study",t:"Crew Cram Session",p:"Study rooms",xp:150,s:"Study is better with your **crew**. Grab **two friends**, run a **Pomodoro** together, then quiz each other.",st:[["Meet up with 2 friends"],["Finish a 25-min focus sprint together",25],["Quiz each other for 10 minutes"]]},
+ {id:"early-bird",th:"study",t:"Early Bird",p:"Cafeteria",xp:120,s:"Beat the 7 a.m. rush. Get to campus early, do a **Quick Sprint** and plan your day.",st:[["Get to campus before 9 a.m."],["Finish a 20-min focus sprint",20],["Plan tomorrow's study block"]]},
+ {id:"color-warmup",th:"move",t:"Color Race Warm-Up",p:"Running track",xp:180,s:"Train for the **Color Race**. A **3 km** run at an easy pace, then stretch with your crew.",st:[["Warm up for 5 minutes"],["Run 3 km"],["Stretch for 5 minutes"]]},
+ {id:"stadium-stairs",th:"move",t:"Stadium Stairs",p:"Stadium entrance",xp:150,s:"**10 stair sprints** at the stadium. Walk down, sprint up. Short, hard and done in 20 minutes.",st:[["Warm up on the track"],["Do 10 stair sprints"],["Cool down and drink water"]]},
+ {id:"crew-circuit",th:"move",t:"Crew Circuit",p:"Campus gym",xp:160,s:"A **20-minute circuit** with **two friends**: squats, push-ups, lunges and planks. Rotate every minute.",st:[["Meet 2 friends at the gym"],["Do the 20-minute circuit"],["Take a crew photo"]]}];
+const CREWS=[{id:"owls",n:"Library Owls",th:"study",cp:"Tec de Monterrey",m:8,xp:2140},{id:"pacers",n:"Fundidora Pacers",th:"move",cp:"Tec de Monterrey",m:11,xp:2630},
+ {id:"night",n:"Night Shift Notes",th:"study",cp:"UDEM",m:6,xp:1480},{id:"stairs",n:"Stair Squad",th:"move",cp:"UANL",m:9,xp:1910},{id:"cram",n:"Finals Survivors",th:"study",cp:"UANL",m:12,xp:1120}];
+const LEVELS=["Rookie","Rising","Pro","Legend"];
+
+Object.assign(ES,{"Can":"Lata","Side Quest":"Misión","Side Quests":"Misiones","Scan a quest poster":"Escanea un póster de misión","Find a Study or Move poster on campus":"Busca un póster Study o Move en el campus",
+ "Point the camera at a Side Quest poster":"Apunta la cámara a un póster de misión","All side quests":"Todas las misiones","Demo:":"Demo:","STEPS":"PASOS","SIDE QUEST":"MISIÓN","Study":"Estudio","Move":"Movimiento",
+ "Complete quest":"Completar misión","Finish the steps to complete":"Termina los pasos para completar","QUEST COMPLETE":"MISIÓN COMPLETADA","Nice!":"¡Bien!",
+ "Free can unlocked! Find it in My coupons.":"¡Lata gratis desbloqueada! Búscala en Mis cupones.","more quests for a free can":"misiones más para una lata gratis","more quest for a free can":"misión más para una lata gratis",
+ "quests done":"misiones hechas","toward your next free can":"para tu próxima lata gratis","Crews":"Crews","YOUR CREW":"TU CREW","START A CREW":"CREA UN CREW","Crew name":"Nombre del crew","Create crew":"Crear crew",
+ "Or join one below.":"O únete a uno abajo.","CREW RANKING":"RANKING DE CREWS","Join":"Unirme","Leave":"Salir","Invite":"Invitar","members":"miembros","Join or start a crew":"Únete o crea un crew",
+ "Your quest XP counts for your crew":"Tu XP de misiones suma para tu crew","Sample crews from other campuses. Your XP comes from this browser.":"Crews de ejemplo de otros campus. Tu XP viene de este navegador.",
+ "Scans":"Escaneos","Quest XP":"XP de misiones","Rookie":"Novato","Rising":"En ascenso","Pro":"Pro","Legend":"Leyenda","LEVEL":"NIVEL","Completed":"Completada","Ticks itself after a sprint of":"Se marca sola tras un sprint de",
+ "How it works":"Cómo funciona","Library Lock-In":"Encierro en la biblioteca","Crew Cram Session":"Sesión de estudio en crew","Early Bird":"Madrugador","Color Race Warm-Up":"Calentamiento Color Race","Stadium Stairs":"Escaleras del estadio","Crew Circuit":"Circuito en crew",
+ "Library, 2nd floor":"Biblioteca, 2.º piso","Study rooms":"Salas de estudio","Cafeteria":"Cafetería","Running track":"Pista de atletismo","Stadium entrance":"Entrada del estadio","Campus gym":"Gimnasio del campus",
+ "Find a seat in the library":"Busca lugar en la biblioteca","Finish a 45-min focus sprint":"Termina un sprint de enfoque de 45 min","Write down 3 things you learned":"Escribe 3 cosas que aprendiste","Meet up with 2 friends":"Reúnete con 2 amigos",
+ "Finish a 25-min focus sprint together":"Terminen juntos un sprint de enfoque de 25 min","Quiz each other for 10 minutes":"Pregúntense entre ustedes 10 minutos","Get to campus before 9 a.m.":"Llega al campus antes de las 9 a.m.",
+ "Finish a 20-min focus sprint":"Termina un sprint de enfoque de 20 min","Plan tomorrow's study block":"Planea tu bloque de estudio de mañana","Warm up for 5 minutes":"Calienta 5 minutos","Run 3 km":"Corre 3 km","Stretch for 5 minutes":"Estírate 5 minutos",
+ "Warm up on the track":"Calienta en la pista","Do 10 stair sprints":"Haz 10 sprints de escaleras","Cool down and drink water":"Enfría y toma agua","Meet 2 friends at the gym":"Reúnete con 2 amigos en el gym","Do the 20-minute circuit":"Haz el circuito de 20 minutos","Take a crew photo":"Tómense una foto en crew"});
+Object.entries(ES).forEach(([k,v])=>{if(!(v in EN))EN[v]=k});
+
+const css=`
+.qseg{display:flex;gap:4px;padding:4px;border-radius:99px;position:relative;width:min(320px,86%);margin:0 auto 4px;background:rgba(30,30,40,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.3)}
+.qseg button{flex:1;position:relative;z-index:1;padding:10px 12px;border-radius:99px;color:#fff;font:600 14px ui-rounded,-apple-system,system-ui,sans-serif;transition:color .35s;display:flex;gap:6px;align-items:center;justify-content:center}
+.qseg button svg{width:15px;height:15px}
+.qseg button.on{color:#0B1B4D}
+.qseg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:99px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+#scan.quest .qseg i{transform:translateX(calc(100% + 4px))}
+#scan.quest .mask:after{border-color:transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,#E5348C,#8A4FD8) border-box;border:3px solid transparent;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+#scan.quest .scanline{background:linear-gradient(90deg,transparent,#E5348C,#8A4FD8,transparent)}
+.scantop h2,.scantop .chip{transition:opacity .25s}
+.qhero{position:relative;height:230px;border-radius:30px;overflow:hidden;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 14px 30px rgba(11,27,77,.25)}
+.qhero h2{margin:0;font-size:38px}
+.qhero .big{position:absolute;right:-30px;top:-20px;width:200px;height:200px;opacity:.15;transform:rotate(-10deg)}
+.qhero .big svg{width:100%;height:100%}
+.qchips{display:flex;gap:6px;flex-wrap:wrap}
+.qchip{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(255,255,255,.2)}
+.qchip.xp{background:#FFC906;color:#0B1B4D}
+.qsteps{border-radius:24px;padding:14px 16px}
+.qstep{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--hair)}
+.qstep:last-child{border:0}
+.qstep .ck{width:26px;height:26px;border-radius:50%;border:2px solid rgba(120,120,140,.45);flex:none;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .35s cubic-bezier(.2,.9,.3,1.6)}
+.qstep .ck svg{width:15px;height:15px;color:#fff;opacity:0;transform:scale(.4);transition:all .3s cubic-bezier(.2,.9,.3,1.6)}
+.qstep.done .ck{background:var(--qc);border-color:var(--qc);transform:scale(1.08)}
+.qstep.done .ck svg{opacity:1;transform:none}
+.qstep b{display:block;font-size:15px;font-weight:600;transition:color .3s}
+.qstep.done b{color:var(--sub);text-decoration:line-through}
+.qstep small{color:var(--qc);font-weight:600;font-size:12px}
+.qbtn{width:100%;padding:16px;border-radius:99px;color:#fff;font:600 17px ui-rounded,-apple-system,system-ui,sans-serif;display:flex;gap:8px;justify-content:center;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--qc);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px color-mix(in srgb,var(--qc) 45%,transparent);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .3s}
+.qbtn:active{transform:scale(.96)}.qbtn[disabled]{background:rgba(11,27,77,.5);box-shadow:none;cursor:default}
+.qbtn svg{width:17px;height:17px}
+.qrow{display:flex;gap:14px;align-items:center;padding:12px;border-radius:22px;width:100%;text-align:left}
+.qrow .qi{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}.qrow .qi svg{width:22px;height:22px}
+.qrow b{display:block;font-size:16px}.qrow small{color:var(--sub);font-size:13px}
+.qrow em{margin-left:auto;font-style:normal;font-weight:800;font-size:14px}
+.xpc{border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.xpbar{height:8px;border-radius:9px;background:rgba(120,120,140,.2);overflow:hidden}.xpbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#E5348C,#8A4FD8);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.rw{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:8px 0}
+.rw .medal{font-size:70px;line-height:1;animation:rwPop .6s cubic-bezier(.2,.9,.3,1.6)}
+.rw .num{font-family:var(--display);font-stretch:72%;font-weight:900;font-size:56px;font-variant-numeric:tabular-nums}
+@keyframes rwPop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.crow2{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:20px}
+.crow2 .ci{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}.crow2 .ci svg{width:16px;height:16px}
+.crow2 .nm{flex:1;min-width:0}.crow2 .nm b{display:block;font-size:15px}.crow2 .nm small{color:var(--sub);font-size:12px}
+.crow2.me{box-shadow:inset 0 0 0 2px var(--rb-red),0 14px 34px var(--shadow)}
+.crow2 button{padding:7px 12px;border-radius:99px;color:#fff;font-weight:700;font-size:13px}
+/* Smoother: pause decorative loops on hidden screens, lighter blur on phones */
+.screen:not(.on) *,.page:not(.on) *{animation-play-state:paused!important}
+@media (hover:none){.glass{backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}}
+.hscroll,.screen,.page,.sheetbody{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}`;
+document.head.append(el("style",{textContent:css}));
+const QI={map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/>',run:'<circle cx="13" cy="4" r="2"/><path d="m7 21 3-6 3 2v5M6 12l3-4 4 1 3 3 3 1M10 15l-2-3"/>',
+ stairs:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',sunrise:'<path d="M12 3v4M5 9l2 2M19 9l-2 2M3 17h18M7 17a5 5 0 0 1 10 0"/>',
+ books:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z"/>',flagc:'<path d="M5 21V4h11l-2 4 2 4H5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const qsv=k=>`<svg class="i" viewBox="0 0 24 24">${QI[k]||IC[k]||""}</svg>`;
+const QICON={"library-lockin":"books","crew-cram":"users","early-bird":"sunrise","color-warmup":"run","stadium-stairs":"stairs","crew-circuit":"dumbbell"};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+// ----- State (saved in this browser) -----
+const QS=Object.assign({checks:{},started:{},completed:{},xp:0,crew:null,customName:null,customTheme:null},LS.get("wingsQuests",{}));
+const qsave=()=>LS.set("wingsQuests",QS);
+const qById=id=>QUESTS.find(q=>q.id===id);
+const isChecked=(q,i)=>(QS.checks[q.id]||[]).includes(i);
+const stepsDone=q=>(QS.checks[q.id]||[]).length;
+const allDone=q=>stepsDone(q)>=q.st.length;
+const doneCount=()=>Object.keys(QS.completed).length;
+const level=()=>Math.floor(QS.xp/500)+1;
+const levelName=()=>LEVELS[Math.min(level(),4)-1];
+function questMatch(code){let k=String(code||"").trim().toLowerCase();if(k.startsWith("rbquest:"))k=k.slice(8);try{const u=new URL(k);k=u.searchParams.get("quest")||""}catch(e){}return qById(k)||null}
+function myCrew(){if(QS.crew==="mine"&&QS.customName)return{id:"mine",n:QS.customName,th:QS.customTheme||"study",cp:"Tec de Monterrey",m:1,xp:QS.xp};
+  const c=CREWS.find(c=>c.id===QS.crew);return c?Object.assign({},c,{m:c.m+1,xp:c.xp+QS.xp}):null}
+function crewRanking(){const l=CREWS.filter(c=>c.id!==QS.crew);const m=myCrew();if(m)l.push(m);return l.sort((a,b)=>b.xp-a.xp)}
+window.addEventListener("focusdone",e=>{const min=(e.detail&&e.detail.min)||0;let ch=false;
+  QUESTS.forEach(q=>{if(!QS.started[q.id]||QS.completed[q.id])return;q.st.forEach((s,i)=>{if(s[1]&&min>=s[1]&&!isChecked(q,i)){(QS.checks[q.id]=QS.checks[q.id]||[]).push(i);ch=true}})});
+  if(ch){qsave();if(curQuest&&stack.length)renderPage()}});
+
+// ----- Quest page -----
+let curQuest=null;
+window.WQ={open:x=>openQuest(QUESTS.find(q=>q.id===x)),complete:x=>completeQuest(QUESTS.find(q=>q.id===x))};
+function openQuest(q){curQuest=q;QS.started[q.id]=QS.started[q.id]||Date.now();qsave();vib(25);pushPage(T("Side Quest"),b=>questPage(b,q))}
+function questPage(b,q){
+  const th=QT[q.th];b.style.setProperty("--qc",th.c);
+  const hero=H("div",{className:"qhero",style:`background:linear-gradient(135deg,${th.c},${th.c2} 45%,#0B1B4D)`});
+  hero.innerHTML=`<div class="big">${qsv(QICON[q.id])}</div>`;
+  const chips=H("div",{className:"qchips"},[H("span",{className:"qchip",textContent:T("SIDE QUEST")+" · "+T(th.t).toUpperCase()}),H("span",{className:"qchip xp",textContent:"+"+q.xp+" XP"})]);
+  hero.append(chips,H("h2",{className:"disp it",textContent:T(q.t)}),H("div",{textContent:"📍 "+T(q.p),style:"font-weight:600;font-size:13px;opacity:.9"}));
+  b.append(hero,H("div",{className:"glass",style:"border-radius:22px;padding:16px;font-size:15px;line-height:1.45",innerHTML:md(q.s,th.c)}));
+  const box=H("div",{className:"qsteps glass"});
+  const head=H("div",{style:"display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"},[H("b",{className:"disp",textContent:T("STEPS"),style:"font-size:20px"}),H("small",{textContent:stepsDone(q)+"/"+q.st.length,style:"color:var(--sub);font-weight:700"})]);
+  box.append(head);
+  q.st.forEach((s,i)=>{const done=isChecked(q,i);const r=H("button",{className:"qstep press"+(done?" done":"")});
+    const ck=H("span",{className:"ck"});ck.innerHTML='<svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><path d="m6 12 4 4 8-9"/></svg>';
+    const tx=H("div",{},[H("b",{textContent:T(s[0])})]);if(s[1])tx.append(H("small",{textContent:"⏱ "+T("Ticks itself after a sprint of")+" "+s[1]+" min"}));
+    r.append(ck,tx);
+    if(!s[1]&&!QS.completed[q.id])r.onclick=()=>{const a=QS.checks[q.id]=QS.checks[q.id]||[];const k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);qsave();vib(8);
+      r.classList.toggle("done");head.lastChild.textContent=stepsDone(q)+"/"+q.st.length;updBtn()};
+    else r.style.cursor="default";
+    box.append(r)});
+  b.append(box);
+  if(q.st.some(s=>s[1])&&!QS.completed[q.id]&&window.mountFocusCard)window.mountFocusCard(b);
+  const btn=H("button",{className:"qbtn"});
+  function updBtn(){const ok=allDone(q);btn.disabled=!ok;btn.innerHTML=qsv(ok?"flagc":"lock");btn.append(T(ok?"Complete quest":"Finish the steps to complete"))}
+  if(QS.completed[q.id]){btn.disabled=true;btn.style.background=th.c;btn.textContent="✓ "+T("Completed")+" · "+new Date(QS.completed[q.id]).toLocaleDateString();}
+  else{updBtn();btn.onclick=()=>completeQuest(q)}
+  b.append(btn);
+}
+function completeQuest(q){
+  if(QS.completed[q.id]||!allDone(q))return;
+  const oldL=level();QS.completed[q.id]=Date.now();QS.xp+=q.xp;const free=doneCount()%3===0;if(free&&window.giveCans)giveCans(1);qsave();vib([20,40,20,40,60]);
+  const num=H("div",{className:"num",textContent:"+0 XP",style:`color:${QT[q.th].c}`});
+  const left=3-doneCount()%3;
+  const lines=[H("div",{textContent:free?"🎁 "+T("Free can unlocked! Find it in My coupons."):"🎁 "+left+" "+T(left===1?"more quest for a free can":"more quests for a free can"),style:`font-weight:700;color:${free?"var(--rb-red)":"var(--sub)"}`})];
+  if(level()>oldL)lines.push(H("div",{textContent:"⬆️ "+T("LEVEL")+" "+level()+" · "+T(levelName()),style:"font-weight:700"}));
+  const c=myCrew();if(c)lines.push(H("div",{textContent:`👥 +${q.xp} XP · ${c.n}`,style:"color:var(--sub);font-weight:600"}));
+  openModal([H("div",{className:"rw"},[H("div",{className:"medal",textContent:"🏅"}),H("h3",{className:"disp it",textContent:T("QUEST COMPLETE"),style:"font-size:28px;margin:0"}),num,...lines]),
+    cta(T("Nice!"),"check","#0B1B4D","#fff",()=>{closeModal();renderPage()})]);
+  const t0=performance.now();(function anim(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);num.textContent="+"+Math.round(q.xp*e)+" XP";if(k<1)requestAnimationFrame(anim)})(t0);
+}
+
+// ----- Hub, crews, leaderboard -----
+PAGES.quests=["Side Quests",b=>{
+  const xpc=H("div",{className:"xpc glass"});
+  xpc.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#8A4FD8">${T("LEVEL")} ${level()} · ${T(levelName()).toUpperCase()}</div><div class="disp" style="font-size:44px">${QS.xp} XP</div></div><div style="text-align:right"><div class="disp" style="font-size:28px">${doneCount()}/${QUESTS.length}</div><small style="color:var(--sub)">${T("quests done")}</small></div></div><div class="xpbar"><i style="width:0%"></i></div><small style="color:var(--sub)">${"●".repeat(doneCount()%3)+"○".repeat(3-doneCount()%3)} ${T("toward your next free can")}</small>`;
+  b.append(xpc);requestAnimationFrame(()=>requestAnimationFrame(()=>{xpc.querySelector(".xpbar i").style.width=(QS.xp%500)/5+"%"}));
+  const c=myCrew();const cr=H("button",{className:"qrow glass press",onclick:()=>pushPage(T("Crews"),PAGES.crews[1])});
+  cr.innerHTML=`<div class="qi" style="background:linear-gradient(135deg,${c?QT[c.th].c:"#DB0A40"},#0B1B4D)">${qsv("users")}</div>`;
+  cr.append(H("div",{},[H("b",{textContent:c?c.n:T("Join or start a crew")}),H("small",{textContent:c?`#${crewRanking().findIndex(x=>x.id===c.id)+1} · ${c.xp} XP`:T("Your quest XP counts for your crew")})]));
+  cr.insertAdjacentHTML("beforeend",`<em>${svg("chev")}</em>`);b.append(cr);
+  ["study","move"].forEach(th=>{b.append(H("h3",{className:"disp",textContent:T(QT[th].t).toUpperCase()+" · POSTERS",style:"margin:10px 0 0;font-size:22px"}));
+    QUESTS.filter(q=>q.th===th).forEach(q=>{const r=H("button",{className:"qrow glass press",onclick:()=>openQuest(q)});
+      r.innerHTML=`<div class="qi" style="background:linear-gradient(135deg,${QT[th].c},#0B1B4D)">${qsv(QICON[q.id])}</div>`;
+      r.append(H("div",{},[H("b",{textContent:T(q.t)}),H("small",{textContent:T(q.p)+" · +"+q.xp+" XP"})]),
+        H("em",{textContent:QS.completed[q.id]?"✓":QS.started[q.id]?stepsDone(q)+"/"+q.st.length:"QR",style:`color:${QS.completed[q.id]||QS.started[q.id]?QT[th].c:"var(--sub)"}`}));b.append(r)})});
+  b.append(card(T("How it works"),"Find a **Study** or **Move** poster on campus and scan its QR in **Scan › Side Quest**. Do the steps, finish the quest and earn **XP**. Every **3 quests** earn a **free can**, and your XP counts for your **crew**.","map","#8A4FD8"));
+  b.append(cta(T("Leaderboard"),"trophy","#F2A900","#0B1B4D",()=>{lbSort="xp";pushPage(T("Leaderboard"),PAGES.leaderboard[1])}));
+}];
+PAGES.crews=["Crews",b=>{
+  const c=myCrew();
+  if(c){const th=QT[c.th];const box=H("div",{className:"xpc glass",style:`border-color:${th.c}55`});
+    box.append(H("div",{textContent:T("YOUR CREW"),style:`font-size:11px;font-weight:800;letter-spacing:1.2px;color:${th.c}`}),H("div",{className:"disp it",textContent:c.n,style:"font-size:32px"}),
+      H("small",{textContent:`${T(th.t)} · ${c.m} ${T("members")} · ${c.xp} XP`,style:"color:var(--sub)"}));
+    const row=H("div",{style:"display:flex;gap:10px"});
+    const inv=H("button",{className:"qbtn",style:`--qc:${th.c};flex:1`,onclick:async()=>{const t=`Join my crew ${c.n} on Red Bull Wings: scan the Side Quest posters on campus and let's climb the ranking. https://joseramon1.github.io/find-your-wings/`;
+      try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);inv.textContent="✓"}}catch(e){}}});inv.innerHTML=svg("users");inv.append(T("Invite"));
+    const lv=H("button",{className:"bigcta glass press",textContent:T("Leave"),style:"width:auto;padding:15px 22px;color:var(--rb-red)",onclick:()=>{QS.crew=null;qsave();renderPage()}});
+    row.append(inv,lv);box.append(row);b.append(box);}
+  else{const box=H("div",{className:"xpc glass"});let th="study";
+    const name=H("input",{placeholder:T("Crew name"),maxLength:28});const f=H("div",{className:"field glass"},[name]);
+    const seg=H("div",{className:"svc"});["study","move"].forEach(k=>{const x=H("button",{textContent:T(QT[k].t),className:k===th?"on":"",onclick:()=>{th=k;[...seg.children].forEach(y=>y.classList.toggle("on",y===x));mk.style.setProperty("--qc",QT[k].c);vib(6)}});seg.append(x)});
+    const mk=H("button",{className:"qbtn",style:"--qc:#E5348C",onclick:()=>{const n=name.value.trim();if(!n){name.focus();return}QS.crew="mine";QS.customName=n;QS.customTheme=th;qsave();vib([20,40,30]);renderPage()}});mk.innerHTML=svg("plusc");mk.append(T("Create crew"));
+    box.append(H("div",{className:"disp",textContent:T("START A CREW"),style:"font-size:24px"}),f,seg,mk,H("small",{textContent:T("Or join one below."),style:"color:var(--sub)"}));b.append(box);}
+  b.append(H("h3",{className:"disp",textContent:T("CREW RANKING"),style:"margin:10px 0 0;font-size:22px"}));
+  crewRanking().forEach((x,i)=>{const mine=x.id===QS.crew;const ci=H("div",{className:"ci",style:`background:${QT[x.th].c}`});ci.innerHTML=svg(QT[x.th].ic);
+    const r=H("div",{className:"crow2 glass"+(mine?" me":"")},[H("div",{className:"rk disp",textContent:String(i+1),style:"width:24px;font-size:20px;text-align:center;color:"+(i<3?"var(--rb-red)":"var(--sub)")}),ci,
+      H("div",{className:"nm"},[H("b",{textContent:x.n+(mine?" · "+T("you"):"")}),H("small",{textContent:`${x.cp} · ${x.m} ${T("members")}`})])]);
+    if(!QS.crew){const j=H("button",{textContent:T("Join"),style:`background:${QT[x.th].c}`,onclick:()=>{QS.crew=x.id;qsave();vib([20,40,30]);renderPage()}});r.append(j)}
+    else r.append(H("div",{className:"disp",textContent:String(x.xp),style:`font-size:22px;color:${mine?"var(--rb-red)":"var(--ink)"}`}));
+    b.append(r)});
+  b.append(H("small",{textContent:T("Sample crews from other campuses. Your XP comes from this browser."),style:"color:var(--sub)"}));
+}];
+let lbSort="scans";
+const _lb=PAGES.leaderboard[1];
+PAGES.leaderboard[1]=b=>{
+  const seg=H("div",{className:"svc"});[["scans","Scans"],["xp","Quest XP"]].forEach(([k,t])=>seg.append(H("button",{textContent:T(t),className:k===lbSort?"on":"",onclick:()=>{lbSort=k;vib(6);renderPage()}})));
+  b.append(seg);
+  if(lbSort==="scans"){_lb(b);return}
+  const me={name:pname+" ("+T("you")+")",xp:QS.xp,scans:scTotal(),streak:scStreak(),me:true};
+  const all=[...CLASS.map(p=>Object.assign({},p,{xp:p.xp||p.scans*35+p.streak*20})),me].sort((a,c)=>c.xp-a.xp||(a.me?-1:1));
+  all.forEach((p,i)=>b.append(H("div",{className:"lb glass"+(p.me?" lbme":"")},[H("div",{className:"rk",textContent:i<3?["🥇","🥈","🥉"][i]:String(i+1)}),lbAvatar(p),
+    H("div",{className:"nm"},[H("b",{textContent:p.name}),H("small",{textContent:`${T(LEVELS[Math.min(Math.floor(p.xp/500)+1,4)-1])} · 🔥 ${p.streak||0}`})]),
+    H("div",{style:"text-align:right"},[H("div",{className:"sc",textContent:p.xp}),H("small",{textContent:"XP",style:"color:var(--sub);font-size:11px"})])])));
+};
+// Profile › Community: Side Quests and Crews rows
+(()=>{const lbRow=[...document.querySelectorAll("#profile .li")].find(x=>/Leaderboard|Clasificación|Ranking/.test(x.textContent));if(!lbRow)return;
+  [["quests","Side Quests","map","#8A4FD8"],["crews","Crews","users","#E5348C"]].forEach(([k,t,ic,c])=>{const r=H("button",{className:"li",onclick:()=>pushPage(T(PAGES[k][0]),PAGES[k][1])});
+    r.innerHTML=`<i class="ri" style="background:${c}">${qsv(ic)}</i><span>${t}</span><em>${svg("chev")}</em>`;lbRow.before(r)});})();
+
+// ----- Scan: Can / Side Quest switch -----
+let scanMode="can";
+const scanEl=$("#scan"), top=$("#scan .scantop"), h2=top.querySelector("h2"), hint=top.querySelector(".chip");
+const qseg=H("div",{className:"qseg",role:"tablist"});qseg.append(H("i"));
+const segBtns=[["can","Can","qr"],["quest","Side Quest","map"]].map(([k,t,ic])=>{const x=H("button",{role:"tab",className:k===scanMode?"on":""});x.innerHTML=qsv(ic);x.append(T(t));x.onclick=()=>setScanMode(k);qseg.append(x);return x});
+top.prepend(qseg);
+const questDemo=H("div",{className:"demo",style:"display:none"});
+QUESTS.forEach(q=>questDemo.append(H("button",{className:"darkglass",textContent:T("Demo:")+" "+T(q.t),onclick:()=>handle("RBQUEST:"+q.id)})));
+questDemo.append(H("button",{className:"darkglass",textContent:T("All side quests"),onclick:()=>pushPage(T("Side Quests"),PAGES.quests[1])}));
+$("#demo").after(questDemo);
+function setScanMode(m){if(m===scanMode)return;scanMode=m;vib(8);scanEl.classList.toggle("quest",m==="quest");segBtns.forEach((x,i)=>x.classList.toggle("on",(i===1)===(m==="quest")));
+  [h2,hint].forEach(n=>{n.style.opacity=0});setTimeout(()=>{h2.textContent=T(m==="quest"?"Scan a quest poster":"Scan your can");hint.textContent=T(m==="quest"?"Find a Study or Move poster on campus":"Align the QR on your can inside the square");
+    $("#scanmsg").textContent=T(m==="quest"?"Point the camera at a Side Quest poster":"Point the camera at the QR on your can");[h2,hint].forEach(n=>{n.style.opacity=1})},180);
+  $("#demo").style.display=m==="quest"?"none":"";questDemo.style.display=m==="quest"?"":"none";}
+// Either code works in either mode.
+const _handle22=handle, _match22=match;
+handle=function(code){const q=questMatch(code);if(q){if(scanMode!=="quest")setScanMode("quest");if(typeof stopCam==="function")stopCam();openQuest(q);return}_handle22(code)};
+match=function(code){return _match22(code)||(questMatch(code)?"quest":null)};
+// A poster QR opened with the phone's camera lands on ?quest=… : open that quest after the welcome.
+(()=>{let id=null;try{id=new URLSearchParams(location.search).get("quest")}catch(e){}const q=id&&qById(id);if(!q)return;
+  try{const u=new URL(location.href);u.searchParams.delete("quest");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(e){}
+  const tut=document.querySelector(".tut");
+  const t=setInterval(()=>{if(onb.classList.contains("on")||(tut&&tut.classList.contains("on")))return;clearInterval(t);go("scan");setScanMode("quest");openQuest(q)},400);})();
+})();
+
 </script>
 
 </body></html>
